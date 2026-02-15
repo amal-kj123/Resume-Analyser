@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Scanner & Career Roadmap</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>CareerAI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>AI-Powered Resume Scanner & Career Roadmap</h1>
+                <p>Upload your resume and get a personalized career roadmap to achieve your dream job</p>
+                <div class="hero-cta">
+                    <a href="#analyzer" class="btn-primary">Get Started</a>
+                    <a href="#how-it-works" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/500x400" alt="AI Resume Analysis">
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Analyzer Section -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="container">
+            <h2>Analyze Your Resume</h2>
+            <p class="section-subtitle">Upload your resume and tell us your dream job</p>
+            
+            <div class="analyzer-container">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Your Resume</h3>
+                    <p>Drag and drop or click to upload (PDF, DOCX)</p>
+                    <input type="file" id="resumeInput" accept=".pdf,.docx,.doc" hidden>
+                    <button class="btn-upload" onclick="document.getElementById('resumeInput').click()">
+                        Choose File
+                    </button>
+                    <div class="file-info" id="fileInfo"></div>
+                </div>
+
+                <div class="target-role">
+                    <h3>What's your dream job?</h3>
+                    <div class="role-selector">
+                        <select id="targetRole" class="role-select">
+                            <option value="">Select your target role</option>
+                            <option value="frontend_developer">Frontend Developer</option>
+                            <option value="backend_developer">Backend Developer</option>
+                            <option value="fullstack_developer">Full Stack Developer</option>
+                            <option value="data_scientist">Data Scientist</option>
+                            <option value="devops_engineer">DevOps Engineer</option>
+                            <option value="mobile_developer">Mobile Developer</option>
+                            <option value="machine_learning_engineer">ML Engineer</option>
+                            <option value="cloud_architect">Cloud Architect</option>
+                        </select>
+                        
+                        <div class="custom-role">
+                            <input type="text" id="customRole" placeholder="Or type your custom role">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-analyze" id="analyzeBtn" onclick="analyzeResume()">
+                    <i class="fas fa-magic"></i> Analyze Resume
+                </button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing your resume...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results" style="display: none;">
+        <div class="container">
+            <h2>Your Career Roadmap</h2>
+            
+            <!-- Score Card -->
+            <div class="score-card">
+                <div class="match-score">
+                    <div class="score-circle" id="matchScore">75%</div>
+                    <h3>Match with Target Role</h3>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat">
+                        <i class="fas fa-code"></i>
+                        <span id="skillCount">12 Skills</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span id="timeline">6 Months</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-tasks"></i>
+                        <span id="gapCount">5 Skills to Learn</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="results-tabs">
+                <button class="tab-btn active" onclick="switchTab('skill-gap')">Skill Gap Analysis</button>
+                <button class="tab-btn" onclick="switchTab('roadmap')">Learning Roadmap</button>
+                <button class="tab-btn" onclick="switchTab('projects')">Project Ideas</button>
+                <button class="tab-btn" onclick="switchTab('resources')">Resources</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="skill-gap" class="tab-content active">
+                <h3>Skills You Need to Learn</h3>
+                <div class="skills-grid" id="skillGapList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div id="roadmap" class="tab-content">
+                <div class="timeline" id="roadmapList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div id="projects" class="tab-content">
+                <div class="projects-grid" id="projectList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div id="resources" class="tab-content">
+                <div class="resources-list" id="resourceList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="downloadRoadmap()">
+                    <i class="fas fa-download"></i> Download Roadmap
+                </button>
+                <button class="btn-primary" onclick="shareResults()">
+                    <i class="fas fa-share-alt"></i> Share Results
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <h3>Upload Resume</h3>
+                    <p>Upload your resume in PDF or DOCX format</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Set Your Goal</h3>
+                    <p>Tell us your dream job role</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our AI analyzes your skills and experience</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Get Roadmap</h3>
+                    <p>Receive personalized career roadmap</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced AI algorithms analyze your resume comprehensively</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Identify missing skills required for your target role</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-signs"></i>
+                    <h3>Personalized Roadmap</h3>
+                    <p>Get step-by-step learning path tailored to you</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Project Suggestions</h3>
+                    <p>Practical projects to build your portfolio</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Learning Resources</h3>
+                    <p>Curated courses and materials for each skill</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Timeline Estimation</h3>
+                    <p>Realistic timeframes to achieve your goals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CareerAI</h4>
+                    <p>AI-powered career guidance for professionals</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How it Works</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@careerai.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CareerAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
