@@ -83,51 +83,86 @@ resume-ai-agent/
    
 ```
 bash
-   cd resume-ai-agent
-   
+cd resume-ai-agent
 ```
 
 2. **Create a virtual environment** (recommended)
-   
+
 ```
 bash
-   # Windows
-   python -m venv venv
-   venv\Scripts\activate
-   
-   # Linux/Mac
-   python3 -m venv venv
-   source venv/bin/activate
-   
+# Windows
+python -m venv venv
+venv\Scripts\activate
+
+# Linux/Mac
+python3 -m venv venv
+source venv/bin/activate
 ```
 
 3. **Install dependencies**
-   
+
 ```
 bash
-   cd backend
-   pip install -r requirements.txt
-   
+cd backend
+pip install -r requirements.txt
 ```
 
-4. **Download spaCy model**
-   
+4. **Download spaCy model** (IMPORTANT - this is required for the app to work!)
+
 ```
 bash
-   python -m spacy download en_core_web_sm
-   
+python -m spacy download en_core_web_sm
+```
+
+Or use the setup script:
+
+```
+bash
+python backend/setup_spacy.py
 ```
 
 5. **Run the application**
-   
+
 ```
 bash
-   python app.py
-   
+cd backend
+python app.py
 ```
 
 6. **Open in browser**
    Navigate to: `http://localhost:5000`
+
+## ⚠️ Troubleshooting
+
+### Error: "Failed to analyze resume. Please try again"
+
+This usually happens because the spaCy language model is not installed. Run:
+
+```
+bash
+python -m spacy download en_core_web_sm
+```
+
+### Error: "Could not extract text from the uploaded file"
+
+- Make sure the PDF/DOCX file is not corrupted or password-protected
+- Try converting the file to a different format
+- Ensure the file contains text (scanned images are not supported)
+
+### Error: "ModuleNotFoundError"
+
+Make sure all dependencies are installed:
+
+```
+bash
+pip install -r backend/requirements.txt
+```
+
+### Other Issues
+
+- Make sure port 5000 is not in use
+- Check that you're running Python 3.8 or higher: `python --version`
+- Verify the spaCy model is installed: `python -c "import spacy; spacy.load('en_core_web_sm')"`
 
 ## 📖 Usage
 
